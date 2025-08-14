@@ -1,5 +1,5 @@
 import pygame
-from config import SPRITES_SRC
+from config import SPRITES_SRC, GRAVITY, JUMP_SPEED, GROUND_HEIGHT
 
 
 class Player(pygame.sprite.Sprite):
@@ -18,11 +18,10 @@ class Player(pygame.sprite.Sprite):
             'idle': [
                 (847, 2, 44, 47)   # Parado
             ],
-			'lowered': [
-				(1112, 2, 59, 47), # Frame 1
-				(1171, 2, 59, 47)  # Frame 2
-			]
-            # Você pode adicionar 'duck', 'dead', 'jump', etc
+            'lowered': [
+                (1112, 2, 59, 47), # Frame 1
+                (1171, 2, 59, 47)  # Frame 2
+            ]
         }
 
         # Estado atual da animação
@@ -38,6 +37,10 @@ class Player(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.topleft = (100, 100)
 
+        # Física
+        self.velocity_y = 0
+        self.is_jumping = False
+
     def get_sprite(self, x, y, w, h):
         """Corta a imagem do spritesheet"""
         sprite = pygame.Surface((w, h), pygame.SRCALPHA)
@@ -50,15 +53,35 @@ class Player(pygame.sprite.Sprite):
             self.current_animation = animation_name
             self.current_sprite = 0
     
+    def jump(self):
+        """Faz o dinossauro pular se estiver no chão"""
+        if self.rect.bottom >= GROUND_HEIGHT and not self.is_jumping:
+            self.velocity_y = JUMP_SPEED
+            self.is_jumping = True
+
     def update(self):
         # Verifica teclas pressionadas
         keys = pygame.key.get_pressed()
         
-        # Seta para baixo pressionada -> animação lowered
-        if keys[pygame.K_DOWN]:
+        # Pulo (tecla espaço ou seta para cima)
+        if (keys[pygame.K_SPACE] or keys[pygame.K_UP]) and not self.is_jumping:
+            self.jump()
+        
+        # Abaixar (seta para baixo)
+        if keys[pygame.K_DOWN] and not self.is_jumping:
             self.change_animation('lowered')
         else:
             self.change_animation('run')
+        
+        # Aplica gravidade
+        self.velocity_y += GRAVITY
+        self.rect.y += self.velocity_y
+        
+        # Verifica colisão com o chão
+        if self.rect.bottom > GROUND_HEIGHT:
+            self.rect.bottom = GROUND_HEIGHT
+            self.velocity_y = 0
+            self.is_jumping = False
         
         # Atualiza o frame atual da animação
         if self.current_animation in self.sprites:
