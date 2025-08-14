@@ -4,7 +4,10 @@ from sys import exit
 
 from config import *
 from classes.Player import Player
-from classes.ground import Ground
+from classes.Ground import Ground
+from classes.Score import Score
+from classes.Cactus import Cactus
+from classes.Bird import Bird
 
 pygame.init()
 
@@ -15,7 +18,10 @@ if __name__ == "__main__":
     all_sprites = pygame.sprite.Group()
     player = Player()
     ground = Ground()
-    all_sprites.add(player, ground)
+    score = Score()
+    cactus = Cactus()
+    bird = Bird()
+    all_sprites.add(player, ground, score, cactus, bird)
     clock = pygame.time.Clock()
     
     while True:
