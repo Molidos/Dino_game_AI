@@ -43,9 +43,10 @@ if __name__ == "__main__":
         current_time = pygame.time.get_ticks()
         if current_time - last_cactus_spawn > cactus_spawn_delay:
             new_cactus = Cactus()
-            #cactus_group.add(new_cactus)
             all_sprites.add(new_cactus)
             last_cactus_spawn = current_time
+            # Gera um novo delay aleatório para o próximo cacto
+            cactus_spawn_delay = random.randint(100, 2000)
         
         # Atualiza todos os sprites
         all_sprites.update()
