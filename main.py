@@ -24,8 +24,7 @@ if __name__ == "__main__":
     player = Player()
     ground = Ground()
     score = Score()
-    bird = Bird()
-    all_sprites.add(player, ground, score, bird)
+    all_sprites.add(player, ground, score)
     
     #Clock
     clock = pygame.time.Clock()
@@ -33,6 +32,10 @@ if __name__ == "__main__":
     #Variáveis para controle de spawn dos cactus
     last_cactus_spawn = pygame.time.get_ticks()
     cactus_spawn_delay = random.randint(100, 2000)  # Tempo em milissegundos entre cada spawn de cactus
+    
+    #Variáveis para controle de spawn dos pássaros
+    last_bird_spawn = pygame.time.get_ticks()
+    bird_spawn_delay = random.randint(700, 2000)  # Tempo em milissegundos entre cada spawn de pássaro
     
     #Loop principal
     while True:
@@ -46,9 +49,33 @@ if __name__ == "__main__":
             all_sprites.add(new_cactus)
             last_cactus_spawn = current_time
             # Gera um novo delay aleatório para o próximo cacto
-            cactus_spawn_delay = random.randint(100, 2000)
+            # cactus_spawn_delay = random.randint(100, 2000)
+            match score.value:
+                case _ if score.value >= 400:
+                    cactus_spawn_delay = random.randint(50, 700)
+                case _ if score.value >= 300:
+                    cactus_spawn_delay = random.randint(100, 1000)
+                case _ if score.value >= 100:
+                    cactus_spawn_delay = random.randint(100, 1500)
+                case _:
+                    cactus_spawn_delay = random.randint(200, 2000)
+
+        #lógica para spawnar novos pássaros a partir dos 200 pontos
+        if score.value >= 200:
+            if current_time - last_bird_spawn > bird_spawn_delay:
+                new_bird = Bird(WINDOW_WIDTH, WINDOW_HEIGHT - random.randint(150, 230), score.value)
+                all_sprites.add(new_bird)
+                last_bird_spawn = current_time
+                # Gera um novo delay aleatório para o próximo pássaro
+                bird_spawn_delay = random.randint(700, 10000)
         
-        # Atualiza todos os sprites
+        # Atualiza velocidades dinâmicas com base no score
+        ground.update_speed(score.value)
+        for sprite in all_sprites:
+            if isinstance(sprite, Cactus):
+                sprite.update_speed(score.value)
+        
+        # Atualiza todos os sprites (usam suas velocidades atuais)
         all_sprites.update()
         
         # Desenha o player e outros sprites

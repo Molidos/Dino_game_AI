@@ -1,5 +1,5 @@
 import pygame
-from config import SPRITES_SRC, WINDOW_HEIGHT, WINDOW_WIDTH, SPEED_GROUND
+from config import SPRITES_SRC, WINDOW_HEIGHT, WINDOW_WIDTH, SPEED
 import random
 
 class Cactus(pygame.sprite.Sprite):
@@ -20,8 +20,23 @@ class Cactus(pygame.sprite.Sprite):
         self.image = self.spritesheet.subsurface(pygame.Rect(random.choice(list(self.cactus_variations.values()))))
         self.rect = self.image.get_rect()
         self.rect.bottomleft = (WINDOW_WIDTH, WINDOW_HEIGHT - 100)
+        
+        # Velocidade atual (dinâmica, baseada no score)
+        self.current_speed = SPEED
     
     def update(self):
-        self.rect.x -= SPEED_GROUND  # Usa a velocidade específica dos cactus
+        # Move usando a velocidade atual
+        self.rect.x -= self.current_speed
         if self.rect.right < 0:
             self.kill()
+    
+    def update_speed(self, score_value):
+        match score_value:
+            case _ if score_value >= 350:
+                self.current_speed = SPEED + 10
+            case _ if score_value >= 300:
+                self.current_speed = SPEED + 6
+            case _ if score_value >= 100:
+                self.current_speed = SPEED + 3
+            case _:
+                self.current_speed = SPEED

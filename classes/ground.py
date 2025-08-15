@@ -1,8 +1,7 @@
 import pygame
-from config import SPRITES_SRC, WINDOW_HEIGHT, WINDOW_WIDTH
+from config import SPRITES_SRC, WINDOW_HEIGHT, WINDOW_WIDTH, SPEED
 
 class Ground(pygame.sprite.Sprite):
-    SPEED = 10  # Velocidade de movimento do chão
     
     def __init__(self):
         super().__init__()  # Forma mais moderna de chamar o init da classe pai
@@ -20,6 +19,9 @@ class Ground(pygame.sprite.Sprite):
         
         # Rect principal para compatibilidade com grupo de sprites
         self.rect = self.segments[0]
+        
+        # Velocidade atual (dinâmica, baseada no score)
+        self.current_speed = SPEED
 
     def get_sprite(self, x, y, w, h):
         """Corta e retorna um pedaço do spritesheet"""
@@ -28,16 +30,27 @@ class Ground(pygame.sprite.Sprite):
         return sprite
 
     def update(self):
-        # Move todos os segmentos
+        # Move todos os segmentos usando a velocidade atual
         for segment in self.segments:
-            segment.x -= self.SPEED
+            segment.x -= self.current_speed
             
             # Se saiu da tela, reposiciona após o outro segmento
             if segment.right <= 0:
                 # Encontra o segmento mais à direita
                 rightmost = max(self.segments, key=lambda r: r.right)
-                segment.left = rightmost.right - self.SPEED
-            
+                segment.left = rightmost.right - self.current_speed
+    
+    def update_speed(self, score_value):
+        match score_value:
+            case _ if score_value >= 350:
+                self.current_speed = SPEED + 10
+            case _ if score_value >= 300:
+                self.current_speed = SPEED + 6
+            case _ if score_value >= 100:
+                self.current_speed = SPEED + 3
+            case _:
+                self.current_speed = SPEED
+                    
     def draw(self, surface):
         # Desenha todos os segmentos
         for segment in self.segments:
