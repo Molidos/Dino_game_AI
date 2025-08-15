@@ -9,6 +9,7 @@ from classes.Ground import Ground
 from classes.Score import Score
 from classes.Cactus import Cactus
 from classes.Bird import Bird
+from classes.Cloud import Cloud
 
 pygame.init()
 
@@ -36,6 +37,10 @@ if __name__ == "__main__":
     #Variáveis para controle de spawn dos pássaros
     last_bird_spawn = pygame.time.get_ticks()
     bird_spawn_delay = random.randint(700, 2000)  # Tempo em milissegundos entre cada spawn de pássaro
+    
+    #Variáveis para controle de spawn das nuvens
+    last_cloud_spawn = pygame.time.get_ticks()
+    cloud_spawn_delay = random.randint(700, 2000)  # Tempo em milissegundos entre cada spawn de nuvem
     
     #Loop principal
     while True:
@@ -68,6 +73,13 @@ if __name__ == "__main__":
                 last_bird_spawn = current_time
                 # Gera um novo delay aleatório para o próximo pássaro
                 bird_spawn_delay = random.randint(700, 10000)
+
+        #lógica para spawnar novos nuvens o tempo inteiro
+        if current_time - last_cloud_spawn > cloud_spawn_delay:
+            new_cloud = Cloud(WINDOW_WIDTH, WINDOW_HEIGHT - random.randint(150, 230))
+            all_sprites.add(new_cloud)
+            last_cloud_spawn = current_time
+            cloud_spawn_delay = random.randint(700, 2000)
         
         # Atualiza velocidades dinâmicas com base no score
         ground.update_speed(score.value)
