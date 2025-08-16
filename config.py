@@ -6,7 +6,7 @@ SPRITES_SRC = os.path.join(MAIN_DIR, "images", "dino-sprites.png")
 
 # Configurações da janela
 WINDOW_WIDTH = 1200
-WINDOW_HEIGHT = 600
+WINDOW_HEIGHT = 400
 SPEED = 10
 FPS = 30
 

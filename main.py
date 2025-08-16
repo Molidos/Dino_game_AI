@@ -59,7 +59,6 @@ if __name__ == "__main__":
             cactus_group.add(new_cactus)
             last_cactus_spawn = current_time
             # Gera um novo delay aleatório para o próximo cacto
-            # cactus_spawn_delay = random.randint(100, 2000)
             match score.value:
                 case _ if score.value >= 400:
                     cactus_spawn_delay = random.randint(500, 700)
