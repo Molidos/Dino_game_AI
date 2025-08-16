@@ -20,7 +20,8 @@ if __name__ == "__main__":
     #Group de sprites
     all_sprites = pygame.sprite.Group()
     cloud_sprites = pygame.sprite.Group()
-    #cactus_group = pygame.sprite.Group()  # Grupo específico para os cactus
+    cactus_group = pygame.sprite.Group()  # Grupo específico para os cactus
+    bird_sprites = pygame.sprite.Group()  # Grupo específico para os pássaros
     
     #Instanciando sprites
     player = Player()
@@ -55,6 +56,7 @@ if __name__ == "__main__":
         if current_time - last_cactus_spawn > cactus_spawn_delay:
             new_cactus = Cactus()
             all_sprites.add(new_cactus)
+            cactus_group.add(new_cactus)
             last_cactus_spawn = current_time
             # Gera um novo delay aleatório para o próximo cacto
             # cactus_spawn_delay = random.randint(100, 2000)
@@ -73,6 +75,7 @@ if __name__ == "__main__":
             if current_time - last_bird_spawn > bird_spawn_delay:
                 new_bird = Bird(WINDOW_WIDTH, WINDOW_HEIGHT - random.randint(150, 180), score.value)
                 all_sprites.add(new_bird)
+                bird_sprites.add(new_bird)
                 last_bird_spawn = current_time
                 # Gera um novo delay aleatório para o próximo pássaro
                 bird_spawn_delay = random.randint(700, 10000)
@@ -94,6 +97,12 @@ if __name__ == "__main__":
         cloud_sprites.update()
         all_sprites.update()
         
+        # Verifica colisões (player x obstáculos)
+        if (pygame.sprite.spritecollide(player, cactus_group, False, pygame.sprite.collide_mask) or
+            pygame.sprite.spritecollide(player, bird_sprites, False, pygame.sprite.collide_mask)):
+            pygame.quit()
+            exit()
+
         # Desenha as nuvens primeiro (atrás de tudo)
         cloud_sprites.draw(window)
         # Desenha o player e outros sprites

@@ -36,6 +36,7 @@ class Player(pygame.sprite.Sprite):
         self.image = self.sprites[self.current_animation][0]
         self.rect = self.image.get_rect()
         self.rect.topleft = (100, 100)
+        self.mask = pygame.mask.from_surface(self.image)
 
         # Física
         self.velocity_y = 0
@@ -90,3 +91,4 @@ class Player(pygame.sprite.Sprite):
         if self.current_animation in self.sprites:
             self.current_sprite = (self.current_sprite + 0.25) % len(self.sprites[self.current_animation])
             self.image = self.sprites[self.current_animation][int(self.current_sprite)]
+            self.mask = pygame.mask.from_surface(self.image)

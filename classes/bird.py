@@ -15,6 +15,7 @@ class Bird(pygame.sprite.Sprite):
         self.rect.bottomleft = (x, y)
         self.current_frame = 0
         self.score = score
+        self.mask = pygame.mask.from_surface(self.image)
         
     def update(self):
         self.rect.x -= self.SPEED
@@ -35,3 +36,4 @@ class Bird(pygame.sprite.Sprite):
         #Atualiza o frame atual da animação
         self.current_frame = (self.current_frame + 0.25) % len(self.animation)
         self.image = self.spritesheet.subsurface(self.animation[int(self.current_frame)])
+        self.mask = pygame.mask.from_surface(self.image)

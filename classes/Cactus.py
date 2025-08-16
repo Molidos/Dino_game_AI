@@ -20,6 +20,7 @@ class Cactus(pygame.sprite.Sprite):
         self.image = self.spritesheet.subsurface(pygame.Rect(random.choice(list(self.cactus_variations.values()))))
         self.rect = self.image.get_rect()
         self.rect.bottomleft = (WINDOW_WIDTH, WINDOW_HEIGHT - 100)
+        self.mask = pygame.mask.from_surface(self.image)
         
         # Velocidade atual (dinâmica, baseada no score)
         self.current_speed = SPEED
