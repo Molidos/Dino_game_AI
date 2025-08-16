@@ -67,9 +67,12 @@ class Player(pygame.sprite.Sprite):
         if (keys[pygame.K_SPACE] or keys[pygame.K_UP]) and not self.is_jumping:
             self.jump()
         
-        # Abaixar (seta para baixo)
+        # Abaixar (seta para baixo) no chão
         if keys[pygame.K_DOWN] and not self.is_jumping:
             self.change_animation('lowered')
+        elif keys[pygame.K_DOWN] and self.is_jumping:
+            # Fast fall: aceleração extra para baixo enquanto no ar e segurando para baixo
+            self.velocity_y += GRAVITY * 10
         else:
             self.change_animation('run')
         

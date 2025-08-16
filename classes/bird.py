@@ -20,6 +20,10 @@ class Bird(pygame.sprite.Sprite):
         self.rect.x -= self.SPEED
 
         match self.score:
+            case _ if self.score >= 400:
+                self.SPEED = 18
+            case _ if self.score >= 300:
+                self.SPEED = 16
             case _ if self.score >= 200:
                 self.SPEED = 14
             case _ if self.score >= 100:

@@ -71,7 +71,7 @@ if __name__ == "__main__":
         #lógica para spawnar novos pássaros a partir dos 200 pontos
         if score.value >= 200:
             if current_time - last_bird_spawn > bird_spawn_delay:
-                new_bird = Bird(WINDOW_WIDTH, WINDOW_HEIGHT - random.randint(150, 230), score.value)
+                new_bird = Bird(WINDOW_WIDTH, WINDOW_HEIGHT - random.randint(150, 180), score.value)
                 all_sprites.add(new_bird)
                 last_bird_spawn = current_time
                 # Gera um novo delay aleatório para o próximo pássaro
