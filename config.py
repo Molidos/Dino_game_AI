@@ -11,7 +11,7 @@ SPEED = 10
 FPS = 30
 
 # Múltiplos players com posições (x, y) aleatórias à esquerda
-NUM_PLAYERS = 5
+NUM_PLAYERS = 1
 
 # Física
 GRAVITY = 1.5

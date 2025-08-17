@@ -42,12 +42,16 @@ class Ground(pygame.sprite.Sprite):
     
     def update_speed(self, score_value):
         match score_value:
-            case _ if score_value >= 350:
+            case _ if score_value >= 700:
                 self.current_speed = SPEED + 10
-            case _ if score_value >= 300:
+            case _ if score_value >= 500:
+                self.current_speed = SPEED + 9
+            case _ if score_value >= 400:
                 self.current_speed = SPEED + 6
+            case _ if score_value >= 300:
+                self.current_speed = SPEED + 4
             case _ if score_value >= 100:
-                self.current_speed = SPEED + 3
+                self.current_speed = SPEED + 2
             case _:
                 self.current_speed = SPEED
                     

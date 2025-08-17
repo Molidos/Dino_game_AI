@@ -1,5 +1,5 @@
 import pygame
-from config import SPRITES_SRC, WINDOW_HEIGHT, WINDOW_WIDTH
+from config import SPRITES_SRC, SPEED
 
 class Bird(pygame.sprite.Sprite):
     SPEED = 6
@@ -18,19 +18,18 @@ class Bird(pygame.sprite.Sprite):
         self.mask = pygame.mask.from_surface(self.image)
         
     def update(self):
-        self.rect.x -= self.SPEED
 
         match self.score:
+            case _ if self.score >= 700:
+                self.rect.x -= SPEED + 9
+            case _ if self.score >= 500:
+                self.rect.x -= SPEED + 8
             case _ if self.score >= 400:
-                self.SPEED = 18
+                self.rect.x -= SPEED + 5
             case _ if self.score >= 300:
-                self.SPEED = 16
-            case _ if self.score >= 200:
-                self.SPEED = 14
-            case _ if self.score >= 100:
-                self.SPEED = 12
+                self.rect.x -= SPEED + 2
             case _:
-                self.SPEED = 9
+                self.rect.x -= SPEED + 1
         if self.rect.right < 0:
             self.kill()
         #Atualiza o frame atual da animação

@@ -70,13 +70,13 @@ if __name__ == "__main__":
             # Gera um novo delay aleatório para o próximo cacto
             match score.value:
                 case _ if score.value >= 400:
-                    cactus_spawn_delay = random.randint(500, 700)
+                    cactus_spawn_delay = random.randint(500, 1000)
                 case _ if score.value >= 300:
-                    cactus_spawn_delay = random.randint(520, 1000)
+                    cactus_spawn_delay = random.randint(600, 1200)
                 case _ if score.value >= 100:
-                    cactus_spawn_delay = random.randint(650, 1500)
+                    cactus_spawn_delay = random.randint(700, 1400)
                 case _:
-                    cactus_spawn_delay = random.randint(700, 2000)
+                    cactus_spawn_delay = random.randint(1000, 2000)
 
         #lógica para spawnar novos pássaros a partir dos 200 pontos
         if score.value >= 200:
@@ -86,7 +86,7 @@ if __name__ == "__main__":
                 bird_sprites.add(new_bird)
                 last_bird_spawn = current_time
                 # Gera um novo delay aleatório para o próximo pássaro
-                bird_spawn_delay = random.randint(700, 10000)
+                bird_spawn_delay = random.randint(1000, 10000)
 
         #lógica para spawnar novos nuvens o tempo inteiro
         if current_time - last_cloud_spawn > cloud_spawn_delay:
