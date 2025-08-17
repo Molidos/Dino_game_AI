@@ -10,6 +10,9 @@ WINDOW_HEIGHT = 400
 SPEED = 10
 FPS = 30
 
+# Múltiplos players com posições (x, y) aleatórias à esquerda
+NUM_PLAYERS = 5
+
 # Física
 GRAVITY = 1.5
 JUMP_SPEED = -20

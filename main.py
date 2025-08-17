@@ -22,13 +22,22 @@ if __name__ == "__main__":
     cloud_sprites = pygame.sprite.Group()
     cactus_group = pygame.sprite.Group()  # Grupo específico para os cactus
     bird_sprites = pygame.sprite.Group()  # Grupo específico para os pássaros
+    players_group = pygame.sprite.Group() # Grupo específico para players
     
-    #Instanciando sprites
-    player = Player()
+    #Instanciando sprites e players
+    for _ in range(NUM_PLAYERS):
+        spawn_x = random.randint(50, 250)
+        spawn_y = random.randint(50, 180)
+        if _ == 0:
+            p = Player(spawn_x, spawn_y, is_AI = False)
+        else:
+            p = Player(spawn_x, spawn_y)
+        all_sprites.add(p)
+        players_group.add(p)
     ground = Ground()
     score = Score()
     cloud = Cloud(300, WINDOW_HEIGHT - 200)
-    all_sprites.add(player, ground, score)
+    all_sprites.add(score)
     cloud_sprites.add(cloud)
     
     #Clock
@@ -95,20 +104,23 @@ if __name__ == "__main__":
         # Atualiza todos os sprites (usam suas velocidades atuais)
         cloud_sprites.update()
         all_sprites.update()
+        ground.update()
         
-        # Verifica colisões (player x obstáculos)
-        if (pygame.sprite.spritecollide(player, cactus_group, False, pygame.sprite.collide_mask) or
-            pygame.sprite.spritecollide(player, bird_sprites, False, pygame.sprite.collide_mask)):
-            pygame.quit()
-            exit()
+        # Verifica colisões por player; congela o player que colidir
+        for p in players_group:
+            if p.is_frozen:
+                continue
+            hit_cactus = pygame.sprite.spritecollide(p, cactus_group, False, pygame.sprite.collide_mask)
+            hit_bird = pygame.sprite.spritecollide(p, bird_sprites, False, pygame.sprite.collide_mask)
+            if hit_cactus or hit_bird:
+                p.is_frozen = True
 
         # Desenha as nuvens primeiro (atrás de tudo)
         cloud_sprites.draw(window)
-        # Desenha o player e outros sprites
-        all_sprites.draw(window)
-        
-        # Desenha o chão separadamente
+        # Chão atrás do player e dos obstáculos
         ground.draw(window)
+        # Player, obstáculos e HUD acima do chão
+        all_sprites.draw(window)
         
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
