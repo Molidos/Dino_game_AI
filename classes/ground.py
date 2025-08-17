@@ -18,7 +18,7 @@ class Ground(pygame.sprite.Sprite):
             self.segments.append(rect)
         
         # Rect principal para compatibilidade com grupo de sprites
-        self.rect = self.segments[0]
+        self.rect = self.segments[0].copy()
         
         # Velocidade atual (dinâmica, baseada no score)
         self.current_speed = SPEED
